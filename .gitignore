@@ -12,3 +12,8 @@ coverage/
 playwright-report/
 test-results/
 *.log
+# AIDA agent link (npx @aida.gg/init) — never commit your sign-in
+.aida/credentials.env
+.aida/mcp.local.json
+.aida/agent-link.json
+.aida/opencode-token

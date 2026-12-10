@@ -4,7 +4,12 @@
     "servers": {
       "aida": {
         "type": "remote",
-        "url": "https://app.aida.gg/api/mcp"
+        "url": "https://app.aida.gg/api/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:.aida/opencode-token}",
+          "X-AIDA-Project": "solesurgeon"
+        }
       }
     }
   }
