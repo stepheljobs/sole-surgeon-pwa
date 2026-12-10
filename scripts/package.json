@@ -1,0 +1,10 @@
+{
+  "name": "@solesurgeon/scripts",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"*.test.mjs\"",
+    "scan:secrets": "node scan-secrets.mjs ../apps/web/dist"
+  }
+}

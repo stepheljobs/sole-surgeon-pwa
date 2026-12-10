@@ -1,0 +1,30 @@
+{
+  // Sole Surgeon API (Hono on Cloudflare Workers).
+  // Top level = local development (`wrangler dev`). Secrets are NOT listed here:
+  //   - local:   put them in apps/api/.dev.vars (git-ignored, see .dev.vars.example)
+  //   - deployed: `wrangler secret put <NAME> --env staging|production`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solesurgeon-api-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-15",
+  "vars": {
+    "ALLOWED_ORIGIN": "http://localhost:5173",
+    "AIRTABLE_MAPPING_CHECK": "true"
+  },
+  "env": {
+    "staging": {
+      "name": "solesurgeon-api-staging",
+      "vars": {
+        "ALLOWED_ORIGIN": "https://staging.solesurgeon.pages.dev",
+        "AIRTABLE_MAPPING_CHECK": "true"
+      }
+    },
+    "production": {
+      "name": "solesurgeon-api",
+      "vars": {
+        "ALLOWED_ORIGIN": "https://solesurgeon.pages.dev",
+        "AIRTABLE_MAPPING_CHECK": "true"
+      }
+    }
+  }
+}

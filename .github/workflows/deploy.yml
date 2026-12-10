@@ -1,0 +1,94 @@
+name: Deploy
+
+# Merging to main deploys to staging, smoke-tests it, then deploys to production.
+# Configure the "production" GitHub environment with required reviewers if you want a manual approval gate.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'solesurgeon' }}
+
+jobs:
+  staging:
+    name: Deploy to staging
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build the PWA for staging
+        run: npm run build -w @solesurgeon/web
+        env:
+          VITE_API_BASE_URL: ${{ vars.STAGING_API_URL }}
+      - name: Fail if Airtable credentials appear in the PWA build output
+        run: npm run scan:secrets
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+      - name: Deploy the Worker (staging)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/api
+          command: deploy --env staging
+      - name: Deploy the PWA (staging alias on Cloudflare Pages)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=${{ env.PAGES_PROJECT }} --branch=staging
+      - name: Smoke test staging health endpoint
+        run: node scripts/smoke-health.mjs "${{ vars.STAGING_API_URL }}"
+
+  production:
+    name: Deploy to production
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the PWA for production
+        run: npm run build -w @solesurgeon/web
+        env:
+          VITE_API_BASE_URL: ${{ vars.PRODUCTION_API_URL }}
+      - name: Fail if Airtable credentials appear in the PWA build output
+        run: npm run scan:secrets
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+      - name: Deploy the Worker (production)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/api
+          command: deploy --env production
+      - name: Deploy the PWA (production branch on Cloudflare Pages)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=${{ env.PAGES_PROJECT }} --branch=main
+      - name: Smoke test production health endpoint
+        run: node scripts/smoke-health.mjs "${{ vars.PRODUCTION_API_URL }}"

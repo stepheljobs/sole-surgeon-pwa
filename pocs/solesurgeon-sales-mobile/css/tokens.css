@@ -1,0 +1,41 @@
+/* Sole Surgeon Sales Module POC - design tokens.
+   Source: docs/125-design-system-v1.1.0.md, "Sales Module" section (the existing order form look).
+   This is the ONE place branding lives. Change a value here and the whole POC follows.
+   Drift note: the v1.0.0 "Clinical Mint" palette (navy/teal, #0F172A/#0D9488) is retired for this release. */
+:root {
+  --color-header: #6366f1;        /* indigo header band */
+  --color-header-dark: #4f46e5;   /* pressed / primary action */
+  --color-ink: #000000;           /* wordmark banner */
+  --color-text: #111827;          /* titles, product names */
+  --color-muted: #9ca3af;         /* placeholders, subtitles */
+  --color-muted-strong: #6b7280;  /* helper text that must stay readable */
+  --color-price: #4caf70;         /* prices */
+  --color-price-text: #2f8f50;    /* price text on white, AA contrast */
+  --color-border: #d1d5db;
+  --color-surface: #ffffff;
+  --color-bg: #f3f4f6;            /* shell backdrop only */
+  --color-on-primary: #ffffff;
+  --color-danger: #dc2626;
+  --color-danger-tint: #fef2f2;
+  --color-success-tint: #ecfdf3;
+  --color-warn-tint: #fffbeb;
+  --color-warn: #b45309;
+
+  --font-body: "DM Sans", "Google Sans", "Product Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-field: 12px;
+  --radius-thumb: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --touch: 48px;                  /* minimum touch target */
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow-bar: 0 -4px 16px rgba(17, 24, 39, 0.12);
+}

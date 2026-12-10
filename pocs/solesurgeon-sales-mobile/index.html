@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<title>Sole Surgeon Sales Module - POC</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Pitch panel: journey and demo controls (not part of the product) -->
+  <aside class="panel" aria-label="Demo controls">
+    <h2>Sole Surgeon Sales Module</h2>
+    <p>Clickable proof of concept of the order-taking PWA. The phone is the real product; this panel only drives the demo.</p>
+    <h3>Journey: place an order</h3>
+    <ol id="journeySteps">
+      <li data-step="browse">Browse or search the product list</li>
+      <li data-step="cart">Add items and adjust quantities</li>
+      <li data-step="details">Fill in customer information</li>
+      <li data-step="review">Review the total price</li>
+      <li data-step="confirmed">Submit and see the confirmation</li>
+    </ol>
+    <h3>Demo</h3>
+    <button class="shell-btn primary" id="playDemo" type="button">Play journey</button>
+    <button class="shell-btn" id="resetDemo" type="button">Reset</button>
+    <h3>Try the edge cases</h3>
+    <label class="toggle"><input type="checkbox" id="simFail"> Next submit fails (weak connection)</label>
+    <label class="toggle"><input type="checkbox" id="simPrice"> Next submit hits a price change</label>
+    <button class="shell-btn" id="simDeactivate" type="button">Owner deactivates "Surgical Deep Clean" in Airtable</button>
+  </aside>
+
+  <!-- Phone -->
+  <main class="stage">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="scroll" id="scroll">
+
+          <!-- Screen 1: Order form -->
+          <section data-screen="order" id="screenOrder" aria-label="Order form">
+            <header class="app-header" id="top">
+              <div class="brand-row">
+                <div class="brand">
+                  <span class="logo-circle" role="img" aria-label="Sole Surgeon logo"></span>
+                  <span>Sole Surgeon</span>
+                </div>
+                <label class="lang">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+                  <span class="sr-only">Language</span>
+                  <select id="lang"><option value="en">EN</option><option value="fil">FIL</option></select>
+                </label>
+              </div>
+              <div class="greeting">
+                <h1 data-i18n="hello">Hello there!</h1>
+                <p data-i18n="fill">Please fill in this form. Thank you so much</p>
+              </div>
+            </header>
+            <div class="banner" aria-label="SOLE SURGEON">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c0-3 1-5 3-6l3-1 2 2 4 1c3 1 6 2 6 5v1H3z"/><path d="M17 3v6M14 6h6"/></svg>
+              <span>SOLE SURGEON</span>
+            </div>
+
+            <div class="section">
+              <div class="search">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <label class="sr-only" for="q">Search</label>
+                <input id="q" type="search" autocomplete="off" placeholder="ID / Product name" data-i18n-ph="search">
+                <button class="icon-btn" id="clearQ" type="button" aria-label="Clear search" hidden>
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="section" style="padding-top:0" id="catalog">
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="plist">Product list</h2>
+                  <p data-i18n="pinfo">Product info</p>
+                </div>
+                <div id="catalogError" hidden></div>
+                <ul class="products" id="productList" aria-live="polite"></ul>
+                <div class="empty" id="noMatch" hidden data-i18n="nomatch">No items match</div>
+              </div>
+            </div>
+
+            <div class="section" id="customer">
+              <h2 class="h-section" data-i18n="custinfo">Customer information</h2>
+              <form id="custForm" novalidate>
+                <div class="field" data-field="name">
+                  <label for="fName"><span data-i18n="fullname">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="fName" name="name" autocomplete="name" required>
+                  <div class="err">Please enter your full name.</div>
+                </div>
+                <div class="field" data-field="phone">
+                  <label for="fPhone"><span data-i18n="phone">Phone number</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxxx">
+                  <div class="err">Enter a valid number, like 0917 123 4567 or +63 917 123 4567.</div>
+                </div>
+                <div class="field" data-field="email">
+                  <label for="fEmail"><span data-i18n="email">Email</span></label>
+                  <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email">
+                  <div class="err">That email address does not look right.</div>
+                </div>
+                <div class="field" data-field="notes">
+                  <label for="fNotes"><span data-i18n="notes">Notes</span></label>
+                  <textarea id="fNotes" name="notes" placeholder="Pair details, pickup or delivery preference"></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div class="section" id="summary" style="padding-top:0">
+              <h2 class="h-section" data-i18n="summary">Order summary</h2>
+              <div class="card summary">
+                <div id="summaryLines"></div>
+                <div class="total"><span data-i18n="total">Total price</span><span class="amount" id="summaryTotal">&#8369;0</span></div>
+              </div>
+              <div id="submitMsg" style="margin-top:16px"></div>
+              <button class="submit" id="submitBtn" type="button" disabled><span id="submitLabel" data-i18n="submit">Submit</span></button>
+              <p class="helper" id="submitHelp">Add at least one item.</p>
+            </div>
+            <div class="page-end"></div>
+          </section>
+
+          <!-- Screen 2: Confirmation -->
+          <section data-screen="confirmed" id="screenConfirmed" aria-label="Order confirmed" hidden>
+            <header class="app-header" style="padding-bottom:36px">
+              <div class="brand-row">
+                <div class="brand"><span class="logo-circle" role="img" aria-label="Sole Surgeon logo"></span><span>Sole Surgeon</span></div>
+              </div>
+            </header>
+            <div class="confirm">
+              <div class="confirm-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <h1>Order received</h1>
+              <div class="who" id="confWho"></div>
+              <div class="order-ref" id="confRef">SS-0000</div>
+              <div class="card summary" style="margin-top:0">
+                <div id="confLines"></div>
+                <div class="total"><span>Total price</span><span class="amount" id="confTotal">&#8369;0</span></div>
+              </div>
+              <button class="submit" id="again" type="button">Place another order</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky cart bar -->
+        <div class="cartbar" id="cartbar">
+          <div><div class="count" id="cbCount">0 items</div><div class="sum" id="cbSum">&#8369;0</div></div>
+          <button id="cbGo" type="button">Continue</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Airtable view -->
+  <aside class="panel" aria-label="Orders in Airtable">
+    <h2>Orders table in Airtable <span class="at-badge">live</span></h2>
+    <p>What the shop sees. A submitted order lands here with no re-typing. Simulated by the proxy in this POC.</p>
+    <ul class="orders-list" id="ordersList"></ul>
+  </aside>
+</div>
+<div id="demoCursor" aria-hidden="true"></div>
+
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored) and fill in. These are read by `wrangler dev` only.
+# Use a personal access token for the DEVELOPMENT base: scopes data.records:read and
+# data.records:write, access to that one base only.
+AIRTABLE_TOKEN=patXXXXXXXXXXXXXX.replace_with_dev_token
+AIRTABLE_BASE_ID=appXXXXXXXXXXXXXX
+# Cloudflare's published always-pass test secret for Turnstile.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Optional override of the PWA origin allowed by CORS (defaults to wrangler.jsonc).
+# ALLOWED_ORIGIN=http://localhost:5173

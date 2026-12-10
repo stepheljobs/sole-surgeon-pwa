@@ -1,0 +1,30 @@
+{
+  "app": {
+    "name": "Sole Surgeon",
+    "logoAlt": "Sole Surgeon logo",
+    "banner": "SOLE SURGEON"
+  },
+  "header": {
+    "greeting": "Hello there!",
+    "subtitle": "Please fill in this form. Thank you so much",
+    "language": "Language"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "ID / Product name",
+    "clear": "Clear search"
+  },
+  "catalog": {
+    "title": "Product list",
+    "subtitle": "Product info",
+    "add": "Add {{name}}",
+    "placeholderName": "Essential Cleaning",
+    "placeholderBadge": "Service"
+  },
+  "status": {
+    "label": "Service status",
+    "checking": "Checking service",
+    "ok": "Service online",
+    "down": "Service unavailable"
+  }
+}

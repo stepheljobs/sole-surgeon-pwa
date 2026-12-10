@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "aida": {
+        "type": "remote",
+        "url": "https://app.aida.gg/api/mcp"
+      }
+    }
+  }
+}
