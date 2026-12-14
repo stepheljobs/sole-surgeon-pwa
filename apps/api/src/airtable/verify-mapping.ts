@@ -18,7 +18,8 @@ interface AirtableErrorBody {
  * Verifies every table and field named in the mapping against the live base, using only the
  * records scopes the Worker token already has (no schema scope needed):
  *   - asking for a field that does not exist makes Airtable answer 422 UNKNOWN_FIELD_NAME;
- *   - asking for a table that does not exist makes Airtable answer 404 / TABLE_NOT_FOUND;
+ *   - asking for a table that does not exist makes Airtable answer 404 TABLE_NOT_FOUND, or
+ *     403 INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND with a records-scoped token;
  *   - values that come back are type-checked against the declared kind.
  * Throws MappingError naming the offending table or field. Throws MappingCheckSkipped if Airtable
  * cannot be asked (so a network blip never reads as a mapping failure).
@@ -57,6 +58,15 @@ export async function verifyMapping(
     }
     if (res.status === 404 || type === 'TABLE_NOT_FOUND' || type === 'NOT_FOUND') {
       throw new MappingError(`Airtable table "${spec.table}" was not found in the base`, spec.table, null);
+    }
+    // A records-scoped token cannot tell a wrong table name apart from a token without access to
+    // this base: Airtable answers both with 403 INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND.
+    if (res.status === 403 && (type === 'INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND' || type === 'NOT_AUTHORIZED')) {
+      throw new MappingError(
+        `Airtable table "${spec.table}" was not found in the base, or the Worker's token cannot read it (check the table name in the mapping and the token's base access)`,
+        spec.table,
+        null,
+      );
     }
     throw new MappingCheckSkipped(`Airtable answered ${res.status} while checking table "${spec.table}"`);
   }

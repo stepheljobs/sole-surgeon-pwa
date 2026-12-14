@@ -13,7 +13,7 @@ describe('Worker integration (workerd)', () => {
   it('serves /api/v1/health and reports Airtable reachable', async () => {
     fetchMock
       .get('https://api.airtable.com')
-      .intercept({ path: (p) => p.startsWith('/v0/appTEST000000000/Catalog'), method: 'GET' })
+      .intercept({ path: (p) => p.startsWith('/v0/appTEST000000000/Services'), method: 'GET' })
       .reply(200, { records: [] });
 
     const res = await SELF.fetch('https://example.com/api/v1/health');

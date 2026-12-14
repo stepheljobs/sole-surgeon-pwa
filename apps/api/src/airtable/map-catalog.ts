@@ -9,36 +9,45 @@ export interface AirtableRecord {
 
 const C = AIRTABLE_MAPPING.catalog;
 
+/** The only active-state value that means "orderable": Active Status is Active | Deactivated. */
+export const ACTIVE_STATUS = 'Active';
+
 /**
- * Maps one raw Airtable Catalog record to the API contract's catalog item.
- * Throws MappingError (naming the field) for a wrong-typed or unexpected value, never raw Airtable text.
+ * Maps one raw Airtable Services record to the API contract's catalog item.
+ *
+ * Confirmed base (107-004): the base sells services only, so `type` is always "service"; there is
+ * no photo field yet, so `imageUrl` is null; add-ons such as "Sole Protector" have neither a
+ * description nor a retail price, so the name falls back to the SKU and the price to 0.
+ *
+ * Throws MappingError (naming the field) for a wrong-typed or empty required value, never raw
+ * Airtable text.
  */
 export function mapCatalogRecord(record: AirtableRecord): CatalogItem {
   assertRecordFields(C, record.fields);
   const f = record.fields;
 
-  const rawType = f[C.fields.type.name];
-  const type = typeof rawType === 'string' ? rawType.trim().toLowerCase() : '';
-  if (type !== 'product' && type !== 'service') {
+  const code = typeof f[C.fields.code.name] === 'string' ? String(f[C.fields.code.name]).trim() : '';
+  if (code === '') {
     throw new MappingError(
-      `Airtable field "${C.fields.type.name}" in table "${C.table}" must be "Product" or "Service"`,
+      `Airtable field "${C.fields.code.name}" in table "${C.table}" is empty; the catalog needs a code`,
       C.table,
-      C.fields.type.name,
+      C.fields.code.name,
     );
   }
 
-  const attachments = f[C.fields.photo.name] as Array<{ url: string }> | undefined;
-  const description = f[C.fields.description.name];
+  const rawDescription = f[C.fields.name.name];
+  const name = typeof rawDescription === 'string' && rawDescription.trim() !== '' ? rawDescription.trim() : code;
+  const rawPrice = f[C.fields.price.name];
+  const price = typeof rawPrice === 'number' && Number.isFinite(rawPrice) ? rawPrice : 0;
 
   return {
     id: record.id,
-    code: String(f[C.fields.code.name] ?? ''),
-    name: String(f[C.fields.name.name] ?? ''),
-    type,
-    price: Number(f[C.fields.price.name] ?? 0),
+    code,
+    name,
+    type: 'service',
+    price,
     currency: 'PHP',
-    imageUrl: attachments?.[0]?.url ?? null,
-    ...(typeof description === 'string' && description !== '' ? { description } : {}),
-    active: f[C.fields.active.name] === true,
+    imageUrl: null,
+    active: f[C.fields.active.name] === ACTIVE_STATUS,
   };
 }

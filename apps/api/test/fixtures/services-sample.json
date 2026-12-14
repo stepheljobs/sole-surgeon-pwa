@@ -1,0 +1,170 @@
+{
+  "note": "Recorded from the real Airtable table \"Services\" through the Web API (story 107-004). Field names and value shapes are verbatim.",
+  "recordedAt": "2026-12-14T05:58:25.471Z",
+  "table": "Services",
+  "records": [
+    {
+      "id": "rec1akyxdTk15fzG4",
+      "createdTime": "2024-05-10T03:50:45.000Z",
+      "fields": {
+        "SKU": "Repaint + Surgical-Clean",
+        "Retail Price": 1299,
+        "Turnaround Time": "15",
+        "Service Description": "Repainting with Surgical Deep-Clean",
+        "Service Category": "Repaint or Unyellow",
+        "Primary or Add-on Service": [
+          "Primary"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec1hvD4XyH2bx8qO",
+      "createdTime": "2025-12-24T08:46:39.000Z",
+      "fields": {
+        "SKU": "Std Bag Clean (Reg.)",
+        "Retail Price": 999,
+        "Turnaround Time": "10",
+        "Service Description": "Standard Bag Cleaning (Regular)",
+        "Service Category": "Bag Cleaning",
+        "Primary or Add-on Service": [
+          "Primary"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec792eMRVqdsLsHE",
+      "createdTime": "2025-10-16T05:44:11.000Z",
+      "fields": {
+        "SKU": "RG-Only_ML",
+        "Retail Price": 1600,
+        "Turnaround Time": "10",
+        "Service Description": "Reglue Only, Multi-Layer Sole (No Cleaning)",
+        "Service Category": "Regluing",
+        "Primary or Add-on Service": [
+          "Primary"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec99af2V8F6QLrM2",
+      "createdTime": "2026-01-17T07:23:39.000Z",
+      "fields": {
+        "SKU": "For Assessment_Bag Service",
+        "Retail Price": 0,
+        "Turnaround Time": "2",
+        "Service Description": "Specialized Bag Assessment Needed",
+        "Service Category": "Other Bag Services",
+        "Primary or Add-on Service": [
+          "Primary"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "recADXq2p8jTlLN3c",
+      "createdTime": "2026-04-04T10:30:42.000Z",
+      "fields": {
+        "SKU": "Patching-Only (Reg.)",
+        "Retail Price": 800,
+        "Turnaround Time": "7",
+        "Service Description": "Patching-only for regular sized damage",
+        "Service Category": "Other Shoe Services",
+        "Primary or Add-on Service": [
+          "Primary",
+          "Add-on"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "recAcICMBSsg7cwRu",
+      "createdTime": "2024-11-20T13:11:47.000Z",
+      "fields": {
+        "SKU": "FOC_Essential-Clean",
+        "Retail Price": 0,
+        "Turnaround Time": "7",
+        "Service Description": "Free of charge: Essential Clean",
+        "Service Category": "Shoe Cleaning",
+        "Primary or Add-on Service": [
+          "Primary"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec1VzHDWaRVOgZq4",
+      "createdTime": "2026-04-21T03:05:48.000Z",
+      "fields": {
+        "SKU": "Sole Protector",
+        "Turnaround Time": "0",
+        "Primary or Add-on Service": [
+          "Add-on"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec1ytFyIFD6BGCx2",
+      "createdTime": "2026-04-21T03:05:23.000Z",
+      "fields": {
+        "SKU": "Stitching",
+        "Turnaround Time": "0",
+        "Primary or Add-on Service": [
+          "Add-on"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec5kh0Y73T9YH4hN",
+      "createdTime": "2026-04-21T03:05:34.000Z",
+      "fields": {
+        "SKU": "Tabs Replacement",
+        "Turnaround Time": "0",
+        "Primary or Add-on Service": [
+          "Add-on"
+        ],
+        "Active Status": "Active"
+      }
+    },
+    {
+      "id": "rec0a0Cfi5Jt9LUZk",
+      "createdTime": "2025-10-25T08:33:57.000Z",
+      "fields": {
+        "SKU": "v1 Lux Bag Clean (S)",
+        "Retail Price": 999,
+        "Turnaround Time": "7",
+        "Service Description": "old_Luxury Bag Cleaning (Small)",
+        "Service Category": "Bag Cleaning",
+        "Active Status": "Deactivated"
+      }
+    },
+    {
+      "id": "rec0iBUZmErBYqNC7",
+      "createdTime": "2025-10-25T08:33:55.000Z",
+      "fields": {
+        "SKU": "v1 Std Bag Clean (L)",
+        "Retail Price": 1249,
+        "Turnaround Time": "7",
+        "Service Description": "old_Standard Bag Cleaning (Large)",
+        "Service Category": "Bag Cleaning",
+        "Active Status": "Deactivated"
+      }
+    },
+    {
+      "id": "rec0pkfKTvUc0AALv",
+      "createdTime": "2024-11-30T14:35:17.000Z",
+      "fields": {
+        "SKU": "SL-RGC_Essential Clean",
+        "Retail Price": 1599,
+        "Turnaround Time": "15",
+        "Service Description": "Single-Layer Sole Reglue with Essential Clean",
+        "Service Category": "Regluing",
+        "Active Status": "Deactivated"
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@
     "build": "wrangler deploy --dry-run --outdir dist --env=\"\"",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
     "test:e2e": "node scripts/e2e-health.mjs",
     "deploy": "wrangler deploy",
     "deploy:staging": "wrangler deploy --env staging",

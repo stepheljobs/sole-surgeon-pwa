@@ -1,0 +1,1794 @@
+{
+  "note": "Table, field names and field types of the mapped tables, read from the real base through the Meta API (story 107-004). Only the mapped tables are kept.",
+  "recordedAt": "2026-12-14T05:58:25.471Z",
+  "tables": [
+    {
+      "key": "catalog",
+      "name": "Services",
+      "id": "tbl6hSzdVeMrUWqP2",
+      "fields": [
+        {
+          "name": "SKU",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Service Description",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Retail Price",
+          "type": "currency"
+        },
+        {
+          "name": "Service Category",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Turnaround Time",
+          "type": "singleSelect"
+        },
+        {
+          "name": "JO Detailed",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "6PS Type",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Manual Order Services 2",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Order Modification Table 2",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Select",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Order Modification Table copy",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Order Modification Pair Level (Pair and Services)",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Active Status",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Subcon Payments",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Subcon Price",
+          "type": "currency"
+        },
+        {
+          "name": "Subcon Payment Request",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Core Service",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Total SKU Sales",
+          "type": "rollup"
+        },
+        {
+          "name": "PCS Primary Category",
+          "type": "singleSelect"
+        },
+        {
+          "name": "JO Detailed copy",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Buffer Days",
+          "type": "number"
+        },
+        {
+          "name": "Service Add-on?",
+          "type": "singleSelect"
+        },
+        {
+          "name": "RW Turnaround Time",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Primary or Add-on Service",
+          "type": "multipleSelects"
+        },
+        {
+          "name": "v2 Buffer Days (Reference)",
+          "type": "formula"
+        },
+        {
+          "name": "v2 Turnaround Time (Reference)",
+          "type": "formula"
+        },
+        {
+          "name": "PCS Service Match Key",
+          "type": "formula"
+        },
+        {
+          "name": "JO Detailed copy 2",
+          "type": "singleLineText"
+        },
+        {
+          "name": "JO Detailed copy 3",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Order Modification Pair Level",
+          "type": "multipleRecordLinks"
+        }
+      ]
+    },
+    {
+      "key": "customers",
+      "name": "v2 Customer Info",
+      "id": "tblgI02RNUGeJyHUr",
+      "fields": [
+        {
+          "name": "Mobile Phone",
+          "type": "phoneNumber"
+        },
+        {
+          "name": "Customer",
+          "type": "formula"
+        },
+        {
+          "name": "First Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Last Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Email",
+          "type": "email"
+        },
+        {
+          "name": "Link to CX JO Info",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Order Frequency",
+          "type": "rollup"
+        },
+        {
+          "name": "Total Order Value",
+          "type": "rollup"
+        },
+        {
+          "name": "First Order Date",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Latest Order Date",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Last Modified Time",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Receiving Method",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Gap between Orders (in Days)",
+          "type": "formula"
+        },
+        {
+          "name": "FB-IG Name",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Outreach Status",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Proof of Outreach",
+          "type": "multipleAttachments"
+        },
+        {
+          "name": "Returns and Learning Log_Links Rollup (from Link to CX JO Info)",
+          "type": "rollup"
+        },
+        {
+          "name": "Update Button",
+          "type": "button"
+        },
+        {
+          "name": "Mass Send",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Customer Profile",
+          "type": "singleSelect"
+        },
+        {
+          "name": "SS Order Freq.",
+          "type": "rollup"
+        },
+        {
+          "name": "Cohort Analysis",
+          "type": "singleSelect"
+        }
+      ]
+    },
+    {
+      "key": "orders",
+      "name": "CX-JO Info",
+      "id": "tblDoIxEGXX13F1Vt",
+      "fields": [
+        {
+          "name": "Job Order ID",
+          "type": "formula"
+        },
+        {
+          "name": "Business Unit",
+          "type": "singleSelect"
+        },
+        {
+          "name": "OLD_Shopify Order No.",
+          "type": "singleLineText"
+        },
+        {
+          "name": "JO Detailed",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Manual Order Services",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "v2 Customer ID",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Website Service",
+          "type": "richText"
+        },
+        {
+          "name": "Service",
+          "type": "formula"
+        },
+        {
+          "name": "Website Quantity",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Line Quantity",
+          "type": "formula"
+        },
+        {
+          "name": "Line Discount",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Customer ID",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Customer",
+          "type": "formula"
+        },
+        {
+          "name": "First Name",
+          "type": "formula"
+        },
+        {
+          "name": "Last Name",
+          "type": "formula"
+        },
+        {
+          "name": "Phone",
+          "type": "formula"
+        },
+        {
+          "name": "Website First Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Website Last Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Website Phone",
+          "type": "phoneNumber"
+        },
+        {
+          "name": "Email",
+          "type": "email"
+        },
+        {
+          "name": "Date Ordered with Time",
+          "type": "createdTime"
+        },
+        {
+          "name": "Date Order_Formatted",
+          "type": "formula"
+        },
+        {
+          "name": "Discount %",
+          "type": "formula"
+        },
+        {
+          "name": "Total Discount",
+          "type": "currency"
+        },
+        {
+          "name": "Pancake Reference (SC)",
+          "type": "singleLineText"
+        },
+        {
+          "name": "back-up_Pancake Ref (SC)",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Pancake Reference (SS)",
+          "type": "number"
+        },
+        {
+          "name": "Subtotal Bill_Website",
+          "type": "currency"
+        },
+        {
+          "name": "Total Bill_Website",
+          "type": "formula"
+        },
+        {
+          "name": "Total Bill_Encoded",
+          "type": "rollup"
+        },
+        {
+          "name": "Total Refunded",
+          "type": "rollup"
+        },
+        {
+          "name": "Total Cancelled",
+          "type": "rollup"
+        },
+        {
+          "name": "Total Paid Amount",
+          "type": "rollup"
+        },
+        {
+          "name": "Balance Payment_Website",
+          "type": "formula"
+        },
+        {
+          "name": "Balance Payment_Encoded",
+          "type": "formula"
+        },
+        {
+          "name": "Remaining Balance for Order Update",
+          "type": "formula"
+        },
+        {
+          "name": "Total JO Ready",
+          "type": "rollup"
+        },
+        {
+          "name": "Total Pair Count",
+          "type": "rollup"
+        },
+        {
+          "name": "Encoding Status",
+          "type": "formula"
+        },
+        {
+          "name": "JO Encoding Complete",
+          "type": "checkbox"
+        },
+        {
+          "name": "Facebook/Instagram",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Gender",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Receiving Method",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Branch",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Discovery Channel",
+          "type": "singleSelect"
+        },
+        {
+          "name": "CX Notes",
+          "type": "multilineText"
+        },
+        {
+          "name": "Order Notes",
+          "type": "multilineText"
+        },
+        {
+          "name": "Employee",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Datetime Modified",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Shoe Details",
+          "type": "button"
+        },
+        {
+          "name": "Shoe Details (delete?)",
+          "type": "button"
+        },
+        {
+          "name": "Cashflow Log",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Order SMS Message (SC)",
+          "type": "formula"
+        },
+        {
+          "name": "Order SMS Message (SS)",
+          "type": "formula"
+        },
+        {
+          "name": "Order SMS Status",
+          "type": "checkbox"
+        },
+        {
+          "name": "Postal Code",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Financial Status_Pancake",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Order Month",
+          "type": "formula"
+        },
+        {
+          "name": "Website Status",
+          "type": "formula"
+        },
+        {
+          "name": "Open Order Qty.",
+          "type": "rollup"
+        },
+        {
+          "name": "Order Status_JO Level",
+          "type": "formula"
+        },
+        {
+          "name": "Current Month",
+          "type": "formula"
+        },
+        {
+          "name": "Manual Job Order?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Hide \"Submit\" in Fillout?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Add to Bill Shipping",
+          "type": "rollup"
+        },
+        {
+          "name": "Final Balance Payment_Encoded",
+          "type": "formula"
+        },
+        {
+          "name": "Job Order Number_Final",
+          "type": "formula"
+        },
+        {
+          "name": "Total Free Shipping (CF Log)",
+          "type": "rollup"
+        },
+        {
+          "name": "Year",
+          "type": "formula"
+        },
+        {
+          "name": "Inventory Status",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Ordering System",
+          "type": "formula"
+        },
+        {
+          "name": "Form URL",
+          "type": "formula"
+        },
+        {
+          "name": "Customer Persona",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Auto Invoice Issuance Tag",
+          "type": "formula"
+        },
+        {
+          "name": "Job Order No. (New)",
+          "type": "formula"
+        },
+        {
+          "name": "Date Ordered",
+          "type": "createdTime"
+        },
+        {
+          "name": "First Order Date",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Repeat CX Tag",
+          "type": "formula"
+        },
+        {
+          "name": "Floating Reason",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Pancake_Order Note",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Discovery Channel_Final",
+          "type": "formula"
+        },
+        {
+          "name": "Meta Ad ID",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Link to Meta Ads ID",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Meta Ad ID_Import",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "BGC Location Survey",
+          "type": "singleSelect"
+        },
+        {
+          "name": "AR Aging Status",
+          "type": "formula"
+        },
+        {
+          "name": "Pancake Order Confirmation",
+          "type": "singleLineText"
+        },
+        {
+          "name": "status_history_status",
+          "type": "number"
+        },
+        {
+          "name": "Pancake Order Status",
+          "type": "formula"
+        },
+        {
+          "name": "Assigned Staff Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Date Released",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Archived from Ops",
+          "type": "checkbox"
+        },
+        {
+          "name": "Messenger JO Copy",
+          "type": "formula"
+        },
+        {
+          "name": "JO Record ID",
+          "type": "formula"
+        },
+        {
+          "name": "Record Counter",
+          "type": "autoNumber"
+        },
+        {
+          "name": "SC - JO No. for Email",
+          "type": "formula"
+        },
+        {
+          "name": "Formatting of Manual Order and Pancake Services",
+          "type": "formula"
+        },
+        {
+          "name": "SKU",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Customer Record ID",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Ignore_Date Update",
+          "type": "dateTime"
+        },
+        {
+          "name": "Discount Code",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Cleaning Completion",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Regluing Completion",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Other Services Completion",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "JO Completion",
+          "type": "formula"
+        },
+        {
+          "name": "Notifcation Update",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Has own packaging?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Own packaging attachment field",
+          "type": "multipleAttachments"
+        },
+        {
+          "name": "Expecting free delivery?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Employee for JO Details",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Date Modified",
+          "type": "formula"
+        },
+        {
+          "name": "Job Order Info",
+          "type": "button"
+        },
+        {
+          "name": "Progress Notification",
+          "type": "singleLineText"
+        },
+        {
+          "name": "With Balance",
+          "type": "formula"
+        },
+        {
+          "name": "Address",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Province",
+          "type": "singleLineText"
+        },
+        {
+          "name": "City",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Returns and Learning Log_Links",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Multi Subscription",
+          "type": "singleLineText"
+        },
+        {
+          "name": "6PS_Total Credit",
+          "type": "rollup"
+        },
+        {
+          "name": "6PS_Used Credit",
+          "type": "rollup"
+        },
+        {
+          "name": "6PS_Bal Credit",
+          "type": "rollup"
+        },
+        {
+          "name": "Order Qty.",
+          "type": "rollup"
+        },
+        {
+          "name": "Allowable Balance",
+          "type": "formula"
+        },
+        {
+          "name": "Week No.",
+          "type": "formula"
+        },
+        {
+          "name": "Manual JO No.",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Manual JO Attachment",
+          "type": "multipleAttachments"
+        },
+        {
+          "name": "Time of Order",
+          "type": "formula"
+        },
+        {
+          "name": "Employee v2",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Employee Full Name (from Employee v2)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Order Modification Table",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Excessive Free Shipping?",
+          "type": "formula"
+        },
+        {
+          "name": "Pairs per Order (CF Log)",
+          "type": "count"
+        },
+        {
+          "name": "Order Modification Pair Level",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Production Team Task Tracker",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Chat Sales Team Task Tracker",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Barangay",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Cashflow Log copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Inventory Marking",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Back Job",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Meta Optimization Status",
+          "type": "formula"
+        },
+        {
+          "name": "Meta Optimization Status (Check)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Meta Optimization Update (Button)",
+          "type": "button"
+        },
+        {
+          "name": "Form Updates",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Cleaning Pairs Count",
+          "type": "rollup"
+        },
+        {
+          "name": "Cleaning Pairs Sales",
+          "type": "rollup"
+        },
+        {
+          "name": "Cleaning % of Order",
+          "type": "formula"
+        },
+        {
+          "name": "Sales Invoice Attachment",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Sales Invoice Number",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Link to Invoice Issuance",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Issuance Status",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Applicable for Invoicing?",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Invoice Date",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Invoice Amount",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Data Clean-up",
+          "type": "singleSelect"
+        },
+        {
+          "name": "CX Exclusion",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Google Reviews",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Branch (String)",
+          "type": "formula"
+        },
+        {
+          "name": "Update Floating Reason",
+          "type": "button"
+        },
+        {
+          "name": "Branch_Pancake",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Meta Ads ID",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Outside BGC Location Remarks",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Progress Notification copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Latest Due Date",
+          "type": "rollup"
+        },
+        {
+          "name": "AR Aging_Days",
+          "type": "formula"
+        },
+        {
+          "name": "Branch Code",
+          "type": "formula"
+        },
+        {
+          "name": "Job Order ID (Legacy)",
+          "type": "formula"
+        },
+        {
+          "name": "Job Order ID (Test)",
+          "type": "formula"
+        },
+        {
+          "name": "v2 Due Date Preview (from Shoe Details)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Manual Line Quantities",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Quantity Display",
+          "type": "formula"
+        },
+        {
+          "name": "Total Pairs Display",
+          "type": "formula"
+        }
+      ]
+    },
+    {
+      "key": "orderItems",
+      "name": "JO Detailed",
+      "id": "tblL5HynW5oo5Bg1I",
+      "fields": [
+        {
+          "name": "JO ID",
+          "type": "formula"
+        },
+        {
+          "name": "Display Image",
+          "type": "multipleAttachments"
+        },
+        {
+          "name": "Job Order ID",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Branch",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "SP no.",
+          "type": "number"
+        },
+        {
+          "name": "Service",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Remarks to Production",
+          "type": "multilineText"
+        },
+        {
+          "name": "Service Add-on",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Latest Start Date",
+          "type": "formula"
+        },
+        {
+          "name": "Approved v2 Due Date",
+          "type": "dateTime"
+        },
+        {
+          "name": "Extra Add-on Step Count",
+          "type": "formula"
+        },
+        {
+          "name": "Main Service Match Key",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Add-on Service Match Keys",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "v2 Due Date (Preview)",
+          "type": "formula"
+        },
+        {
+          "name": "Due Date_Final",
+          "type": "formula"
+        },
+        {
+          "name": "Revised Due Date",
+          "type": "dateTime"
+        },
+        {
+          "name": "Service Category_PCS",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Service Add-on Category_PCS",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Rush_200 (+200)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Rush_300 (+300)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+50 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-Menu (+100 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-Menu (+200 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-Menu (+400 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+500 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-Menu (+600 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+1,000 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+2,000 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+5,000 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Off-menu (+10,000 PHP)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Additional Services",
+          "type": "formula"
+        },
+        {
+          "name": "Service Price",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Discount",
+          "type": "formula"
+        },
+        {
+          "name": "Refund",
+          "type": "rollup"
+        },
+        {
+          "name": "Final Total",
+          "type": "formula"
+        },
+        {
+          "name": "Bill_Total_Website",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Bill_Discount",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Brand",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Shoe Model",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Size",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Manufacturing Year",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Shoelace",
+          "type": "checkbox"
+        },
+        {
+          "name": "Service Category",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Date Ordered",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Date Error Detection",
+          "type": "formula"
+        },
+        {
+          "name": "Due Date [For Deletion]",
+          "type": "date"
+        },
+        {
+          "name": "Need a special due date?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Special Due Date",
+          "type": "date"
+        },
+        {
+          "name": "Week No.",
+          "type": "formula"
+        },
+        {
+          "name": "Month",
+          "type": "formula"
+        },
+        {
+          "name": "Year",
+          "type": "formula"
+        },
+        {
+          "name": "Order Status_Shoe Level",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Documentation",
+          "type": "checkbox"
+        },
+        {
+          "name": "Cleaning",
+          "type": "checkbox"
+        },
+        {
+          "name": "Other Services",
+          "type": "checkbox"
+        },
+        {
+          "name": "Quality Control",
+          "type": "checkbox"
+        },
+        {
+          "name": "Ready for Pick-up",
+          "type": "checkbox"
+        },
+        {
+          "name": "Released",
+          "type": "checkbox"
+        },
+        {
+          "name": "Production Status",
+          "type": "formula"
+        },
+        {
+          "name": "Cashflow Log",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Date_Cleaned",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Date_Ready for Pick-up",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Cashflow Log copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Est. Manufacturing Year",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Pair ID",
+          "type": "formula"
+        },
+        {
+          "name": "Overdue Status",
+          "type": "formula"
+        },
+        {
+          "name": "Error Status",
+          "type": "formula"
+        },
+        {
+          "name": "Days Before Due",
+          "type": "formula"
+        },
+        {
+          "name": "Released (Last Modified)",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Total Bill_Encoded (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Balance Payment (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Add to Bill Shipping (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Email (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Order Modification Pair Level",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Still On-Hand?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Materials Cost",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Subcon Labor Cost",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Month-Year_Ordered",
+          "type": "formula"
+        },
+        {
+          "name": "Month-Year_Ordered KPI Link",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Week-Year_Due KPI Link",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Overdue Reason",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Overdue Remarks",
+          "type": "richText"
+        },
+        {
+          "name": "Pair ID v2",
+          "type": "formula"
+        },
+        {
+          "name": "Business Unit",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Repeat CX Tag",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Current Month?",
+          "type": "formula"
+        },
+        {
+          "name": "Attachment Size",
+          "type": "number"
+        },
+        {
+          "name": "Size Flags",
+          "type": "formula"
+        },
+        {
+          "name": "CX Phone",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Is Rework?",
+          "type": "checkbox"
+        },
+        {
+          "name": "RW Date Reported",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Rework Attempts",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Special Due Date (RW)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Rework Source Pair",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "RW Turnaround Time",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "RW Headline",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "RW  Attachments",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "RW Reported By",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "RW Headline Details",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "QFS Report Type",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Rush Order",
+          "type": "checkbox"
+        },
+        {
+          "name": "Is Rush?",
+          "type": "formula"
+        },
+        {
+          "name": "Encoding Audit",
+          "type": "formula"
+        },
+        {
+          "name": "SSR Video",
+          "type": "multipleAttachments"
+        },
+        {
+          "name": "Archived from Ops",
+          "type": "checkbox"
+        },
+        {
+          "name": "JO Detailed Source Record ID",
+          "type": "formula"
+        },
+        {
+          "name": "Eligible for Rework",
+          "type": "formula"
+        },
+        {
+          "name": "Approved Job Step Change ID",
+          "type": "singleLineText"
+        },
+        {
+          "name": "JO Record ID",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "OLD_Shopify Order No. (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Customer",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Phone",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Restitching",
+          "type": "checkbox"
+        },
+        {
+          "name": "De-gluing",
+          "type": "checkbox"
+        },
+        {
+          "name": "Color",
+          "type": "singleLineText"
+        },
+        {
+          "name": "In-soles",
+          "type": "checkbox"
+        },
+        {
+          "name": "Receiving Method",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Expecting free delivery? (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Discovery Channel",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Facebook/Instagram",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Turnaround Time",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "JO Date Google Sheet",
+          "type": "formula"
+        },
+        {
+          "name": "Submission Time Google Sheet",
+          "type": "formula"
+        },
+        {
+          "name": "Created Date",
+          "type": "createdTime"
+        },
+        {
+          "name": "Last Modified",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Date",
+          "type": "formula"
+        },
+        {
+          "name": "Day",
+          "type": "formula"
+        },
+        {
+          "name": "Categorize for Sales Report",
+          "type": "formula"
+        },
+        {
+          "name": "Daily",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Weekly",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Encoding Status (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Are you confident with our quality of work for this pair?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Progress Notification",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Production Update (SC)",
+          "type": "button"
+        },
+        {
+          "name": "Employee",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Production Employee",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Return & Learning Link",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "6PS Update",
+          "type": "button"
+        },
+        {
+          "name": "6PS Type",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Manager's Update",
+          "type": "button"
+        },
+        {
+          "name": "Date_Quality Control",
+          "type": "lastModifiedTime"
+        },
+        {
+          "name": "Total Amount Paid (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Final Balance_Encoded (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Image Counter (Display Image)",
+          "type": "formula"
+        },
+        {
+          "name": "Own Packaging",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Employee v2",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Nick Name (from Employee v2)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Production Employee v2",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Nick Name (from Production Employee v2)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Service Price w/ Additional Services",
+          "type": "formula"
+        },
+        {
+          "name": "SC - JO No. (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Job Order Number_Final",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Calculation",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Order Modification Pair Level copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Website Status (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Reglue Case Studies",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Reglue Case Studies 2",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Gender (from CX-JO Info)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Production Team Task Tracker",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Production Team Task Tracker copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Overdue Task Tracker",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Order Status Check",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Image Counter (Core Image)",
+          "type": "formula"
+        },
+        {
+          "name": "Image Counter (Supporting Images 01)",
+          "type": "formula"
+        },
+        {
+          "name": "Image Counter (Supporting Images 02)",
+          "type": "formula"
+        },
+        {
+          "name": "Total Image Count",
+          "type": "formula"
+        },
+        {
+          "name": "Overdue Tracker",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Month (Overdue KPI)",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Year (Overdue KPI)",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Reminder SMS Message",
+          "type": "formula"
+        },
+        {
+          "name": "Subcon Payment Request",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Still On-Hand Button",
+          "type": "button"
+        },
+        {
+          "name": "Created By",
+          "type": "createdBy"
+        },
+        {
+          "name": "Customer (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Phone (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Job Order ID (from Job Order ID)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Month-Year_Due",
+          "type": "formula"
+        },
+        {
+          "name": "KPI Tracker_Ordered copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "KPI Tracker_Ordered copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Week-Year_Due",
+          "type": "formula"
+        },
+        {
+          "name": "M-KPI Tracker_Due copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "RLL Type",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "RLL Status",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Persona",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Production Update (SS)",
+          "type": "button"
+        },
+        {
+          "name": "1 YR Warranty_Exclude?",
+          "type": "checkbox"
+        },
+        {
+          "name": "1 YR Warranty_Status",
+          "type": "singleSelect"
+        },
+        {
+          "name": "1 YR Warranty_Remarks",
+          "type": "multilineText"
+        },
+        {
+          "name": "1 YR Warranty_ Status Update",
+          "type": "button"
+        },
+        {
+          "name": "TMS Data_Link",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Steps Completed (TMS)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Current Prod Stage (TMS)",
+          "type": "singleSelect"
+        },
+        {
+          "name": "Current Prod Assignee (TMS)",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Target Today (TMS)",
+          "type": "checkbox"
+        },
+        {
+          "name": "Target Completion Date (TMS)",
+          "type": "date"
+        },
+        {
+          "name": "Steps Achievement",
+          "type": "formula"
+        },
+        {
+          "name": "TMS Data_Cost Study copy",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Total Time Spent",
+          "type": "rollup"
+        },
+        {
+          "name": "Ave. Time Spent (from Batch)",
+          "type": "rollup"
+        },
+        {
+          "name": "Labor Cost",
+          "type": "formula"
+        },
+        {
+          "name": "Need additional service?",
+          "type": "checkbox"
+        },
+        {
+          "name": "Buffer Days",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "CX Name",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "CX Email",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "From field: Rework Source Pair",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "name": "Issue Category Tags (QFS Rework)",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "JO ID (Legacy)",
+          "type": "formula"
+        },
+        {
+          "name": "JO ID (Test)",
+          "type": "formula"
+        },
+        {
+          "name": "Branch Code",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Pair ID (Legacy)",
+          "type": "formula"
+        },
+        {
+          "name": "Pair ID (Test)",
+          "type": "formula"
+        },
+        {
+          "name": "Pair ID v2 (Legacy)",
+          "type": "formula"
+        },
+        {
+          "name": "Pair ID v2 (Test)",
+          "type": "formula"
+        },
+        {
+          "name": "Current Rework Attempt",
+          "type": "rollup"
+        },
+        {
+          "name": "Quantity Display",
+          "type": "multipleLookupValues"
+        },
+        {
+          "name": "Service Add-on Display",
+          "type": "formula"
+        }
+      ]
+    }
+  ]
+}
