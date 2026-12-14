@@ -3,6 +3,8 @@ import { defineWorkersConfig } from '@cloudflare/vitest-pool-workers/config';
 export default defineWorkersConfig({
   test: {
     include: ['test/**/*.test.ts'],
+    // Live checks hit a real base and run under vitest.live.config.ts only.
+    exclude: ['test/live/**', 'node_modules/**', 'dist/**'],
     poolOptions: {
       workers: {
         wrangler: { configPath: './wrangler.jsonc' },

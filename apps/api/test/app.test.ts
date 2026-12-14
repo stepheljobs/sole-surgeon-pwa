@@ -22,7 +22,7 @@ describe('GET /api/v1/health', () => {
     const body = healthResponseSchema.parse(await res.json());
     expect(body).toEqual({ status: 'ok', airtable: 'reachable' });
     const [url, init] = fetchSpy.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toContain('/appTEST000000000/Catalog');
+    expect(url).toContain('/appTEST000000000/Services');
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer pat_test_token');
   });
 
